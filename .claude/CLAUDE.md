@@ -98,6 +98,16 @@ If any box can't be checked, say so plainly instead of reporting success.
 
 ---
 
+## Maintaining Rule Files
+
+When you add or change a rule in an instruction file, record the incident or
+decision behind it and tag it as a hard gate (blocks an irreversible action)
+or guidance. Prune guidance on a schedule, and never remove a release-timing
+gate as part of a cleanup. See principle #10 in
+`guidelines/ai-engineering-principles.md` for the reasoning and cadence.
+
+---
+
 ## Communication Defaults
 
 - Lead with the actual answer or result, not a restatement of the request.

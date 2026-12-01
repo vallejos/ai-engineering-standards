@@ -194,6 +194,31 @@ that pass as a required step rather than an optional nicety is what keeps a
 codebase readable across many AI-assisted changes instead of gradually
 silting up.
 
+## 10. Rules need an origin, a tag, and a review date
+
+Instruction files tend to grow in one direction: every incident adds a rule
+and nothing retires one. Past a point the agent is following so many
+overlapping constraints that no valid move is left, and it stalls. The
+tempting fix, a blanket cleanup, fails the other way: it removes the few rules
+that were real release gates along with the clutter, and the agent then
+overproduces with nothing to slow it down. The way out is to make each rule
+say why it exists and how much it matters.
+
+- **Record the origin.** Next to each rule, note the incident, decision, or ADR
+  behind it. A rule whose reason nobody can name is a candidate for removal;
+  one with a live reason is protected from a careless cleanup.
+- **Tag it as a hard gate or guidance.** A *hard gate* blocks an irreversible
+  action: publishing, merging to the main branch, deploying, spending money.
+  Everything else is *guidance*. Keep the set of hard gates short and
+  deliberate.
+- **Review on a schedule** (for example each quarter, or after any incident
+  that adds a rule). Merge overlapping rules and delete guidance with no live
+  reason. Prune guidance first; never remove a release-timing gate as part of
+  a cleanup, only through its own explicit decision.
+
+This is the Chesterton's Fence principle (`AGENTS.md` §2) applied to the rule
+files themselves, and it is why `.claude/CLAUDE.md` links here.
+
 ---
 
 ## Summary
@@ -211,6 +236,7 @@ Every rule in this repository traces back to one of these ideas:
 | Small diffs keep review meaningful | Bounded PR sizing (`git-workflow.md`) |
 | The unhappy path is where incidents live | `resilience.md`, `edge-case-audit` skill |
 | Simplicity is a deliverable | `behaviors.md`, `code-simplify` skill |
+| Rules need an origin, a tag, and a review date | Principle #10; linked from `.claude/CLAUDE.md` |
 
 None of this is about distrusting AI agents categorically. It's about
 recognizing that speed without accountable verification just moves risk
