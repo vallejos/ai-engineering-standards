@@ -80,6 +80,44 @@ ones of scrutiny:
   of a change; business logic behind it is comparatively cheap to regenerate
   if it's wrong. Spend scrutiny where reversing a mistake is expensive.
 
+### Defining the class that may merge without a human
+
+"Everything else" above is not a judgment call made per change. A change may
+merge without a human only if it falls inside a short, written allow-list,
+and the allow-list is built in two layers:
+
+- **Layer 1: a deterministic allow-list.** Each entry is a mechanical change
+  type (for example "docs-only edit" or "lockfile-only patch bump") described
+  by checks a script can run: which paths are touched, a maximum diff size,
+  no new dependencies, no auth, infrastructure, or rule/skill-definition
+  files. A change that fails any check is outside the class, whatever else is
+  true of it. The list is the upper bound on skipping review, and anyone can
+  read it to see what may merge unattended.
+- **Layer 2: an optional model classifier.** A classifier may decide whether
+  a change inside a category Layer 1 already confirmed is safe to skip
+  review. It never adds a category, widens a rule, or overrides a Layer 1
+  failure; its only power is to say "a human should look" more often.
+
+Rules for keeping the classifier honest:
+
+- **Shadow first.** Run a new classifier or enable a new change class with
+  humans still reviewing everything, and record the classifier's verdict next
+  to the human's. Only when the recorded miss rate (changes it would have
+  skipped that a human then flagged) is acceptably low does that class stop
+  requiring review. Grow the class slowly, one type at a time.
+- **Log every decision with its reason**, so a skipped review can be
+  reconstructed later, and have a human sample the auto-merged changes on a
+  fixed schedule, feeding misses back into the allow-list.
+- **Treat the classifier as a privileged approver.** It reads text the
+  change's author controls (diff, commit message, PR description), so that
+  text can try to steer it. Changes to its rules, prompts, and allow-list
+  are themselves mandatory-review changes under the list above.
+
+Why: a classifier with no deterministic cap is a reviewer whose reasoning
+nobody can audit, and it sits in the most trusted seat in the pipeline. The
+allow-list makes the unattended class explicit, and the shadow period gives
+the claim "this is safe" a measured number before it gates anything.
+
 ## Architectural decision tracking
 
 For any decision that future engineers (human or AI) would benefit from
