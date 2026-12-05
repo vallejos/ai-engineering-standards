@@ -219,6 +219,35 @@ say why it exists and how much it matters.
 This is the Chesterton's Fence principle (`AGENTS.md` §2) applied to the rule
 files themselves, and it is why `.claude/CLAUDE.md` links here.
 
+## 11. Find the biggest wait before scaling AI coding
+
+AI makes the coding step faster. In most organizations, coding is a small
+slice of the time between an idea and a change in production; the rest is
+waiting: for a queue to clear, for a sign-off, for a release slot, for the
+next planning cycle. Speeding up one step inside a slow system ships the
+wrong thing sooner without moving the outcome, and an organization with
+weak practices or fuzzy ownership tends to get more of the same, faster.
+
+So before rolling AI coding out across many teams, look at where the time
+actually goes:
+
+- **Sample a few teams, not all of them.** Pick a fast one, a typical one and
+  a slow one. Mapping every team costs months and tells you little more than
+  three well-chosen ones.
+- **Start the map at the idea, not at the first commit.** Waits in planning,
+  funding and approvals belong on the same map as waits in review, QA and
+  release. Starting at the commit hides the upstream ones, which are often
+  the largest.
+- **Split each step into working time and waiting time.** A step that takes
+  two weeks but involves a day of work is a wait, not a slow step.
+- **Remove the single largest wait, measure lead time again, and repeat.**
+  Widen the AI coding rollout once coding time is a real share of what is
+  left; before that, faster coding mostly lengthens the queue in front of
+  the next wait.
+
+This is principle #1 applied at the level of the organization: the outcome
+is what ships to users, not how fast the diff was written.
+
 ---
 
 ## Summary
@@ -237,6 +266,7 @@ Every rule in this repository traces back to one of these ideas:
 | The unhappy path is where incidents live | `resilience.md`, `edge-case-audit` skill |
 | Simplicity is a deliverable | `behaviors.md`, `code-simplify` skill |
 | Rules need an origin, a tag, and a review date | Principle #10; linked from `.claude/CLAUDE.md` |
+| Find the biggest wait before scaling AI coding | Principle #11; a lead-time map from idea to production |
 
 None of this is about distrusting AI agents categorically. It's about
 recognizing that speed without accountable verification just moves risk
