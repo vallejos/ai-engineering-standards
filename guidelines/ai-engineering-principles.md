@@ -248,6 +248,35 @@ actually goes:
 This is principle #1 applied at the level of the organization: the outcome
 is what ships to users, not how fast the diff was written.
 
+## 12. Agents are a running cost; budget them like one
+
+An agent that wakes on a schedule spends money whether or not there is work
+waiting for it. A setup that samples several agents and takes a consensus
+spends several times the inference of one pass. Both costs grow quietly: no
+single run looks expensive, and nobody reviews the monthly total until it is
+a problem. Quality bought with more inference is a real trade, and like any
+trade it should be shown to be worth its price.
+
+- **Treat every scheduled or polling agent as a fixed cost.** Give each one a
+  spend cap and a written reason for how often it wakes. "Every five minutes"
+  needs a reason that "every hour" or "on demand" would fail.
+- **Prefer event-driven triggers.** Wake an agent when the thing it reacts to
+  happens, not on a timer that checks whether it did. A long-lived agent that
+  has nothing to do should be parked: still addressable when someone needs
+  it, but not polled.
+- **Make swarms and consensus earn their place.** Before adopting a
+  multi-agent or consensus setup, run it against one strong single pass on
+  the same tasks and compare cost per accepted outcome (a merged change, a
+  resolved ticket), not raw quality alone. Write the result down as a
+  decision, so the choice can be revisited when models or prices change.
+- **Set default spend limits from usage data, not intuition.** Choose the
+  defaults so that only the heaviest users meet them, publish the data behind
+  them, and document how to request an override. A limit nobody can explain
+  gets worked around; one with visible data behind it gets discussed.
+
+This is principle #5 applied to money: a claim that more agents produce
+better results needs the same evidence as a claim that the tests pass.
+
 ---
 
 ## Summary
@@ -267,6 +296,7 @@ Every rule in this repository traces back to one of these ideas:
 | Simplicity is a deliverable | `behaviors.md`, `code-simplify` skill |
 | Rules need an origin, a tag, and a review date | Principle #10; linked from `.claude/CLAUDE.md` |
 | Find the biggest wait before scaling AI coding | Principle #11; a lead-time map from idea to production |
+| Agents are a running cost | Principle #12; spend caps, event-driven triggers, cost per accepted outcome |
 
 None of this is about distrusting AI agents categorically. It's about
 recognizing that speed without accountable verification just moves risk
