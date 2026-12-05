@@ -18,6 +18,27 @@ mid-flight.
   - Reference the issue/ticket if one exists.
 - Do not mix formatting-only changes with behavioral changes in the same
   commit.
+- **Agent-made commits and PRs record who did it and who asked.** An agent
+  commits under its own identity (its own account or service account), never
+  under a person's personal token or credentials. Each commit and PR it makes
+  carries trailers naming the agent and the accountable human:
+
+  ```text
+  Agent: <agent identity, e.g. ci-fixer-bot>
+  Initiated-By: <person who started the task>
+  Approval: in-loop | unattended
+  ```
+
+  Use `Approval: in-loop` when a person reviewed or approved the change before
+  it was pushed, and `Approval: unattended` when the agent acted on its own
+  (for example, fixing a failing build with nobody watching). When no person
+  started the task (a scheduled or event-triggered agent), put the owning
+  team in `Initiated-By` (e.g. `Initiated-By: team-payments`) so every change
+  still has an accountable owner.
+  Why: once agents work end to end, a shared bot account or a borrowed
+  personal token erases the audit trail. Months later, "who did this, and
+  did anyone approve it" must have an answer that tells autonomous work apart
+  from work a person signed off on.
 
 ## PR sizing and titles
 
@@ -191,6 +212,8 @@ mid-task:
 
 - Giant PRs that are effectively unreviewable.
 - Commit messages that say "fix stuff" with no rationale.
+- An agent-made change that can't be traced to an accountable person or
+  team, or that can't be told apart from a change a person approved.
 - Losing architectural context because it only ever existed in a chat
   transcript.
 - A task silently going stale because the next session has no idea where the
