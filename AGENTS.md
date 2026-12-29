@@ -97,6 +97,10 @@ A task is not complete until you can show evidence, not just assert success:
 See `.claude/rules/testing.md` for the detailed testing workflow used by
 Claude Code.
 
+When the same mistake has to be corrected twice, add a check that catches it
+(a type, lint rule, test or script) instead of fixing only the instance; see
+`.claude/rules/agent-environment.md`.
+
 ---
 
 ## 5. Bounded, Reviewable Work
@@ -176,7 +180,8 @@ topic-specific rules live in:
   safety, and quality gates. Imports this file so Claude Code loads it.
 - `.claude/rules/` — Topic-specific rules loaded at session start alongside
   `CLAUDE.md`: `spec-first.md`, `testing.md`, `git-workflow.md`,
-  `resilience.md`, `behaviors.md`, and `knowledge.md`.
+  `resilience.md`, `behaviors.md`, `knowledge.md`, and
+  `agent-environment.md`.
 - `.claude/skills/` — Invokable Claude Code skills: `spec-first`,
   `anti-surrender`, `edge-case-audit`, and `code-simplify`.
 

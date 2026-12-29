@@ -105,6 +105,8 @@ decision behind it and tag it as a hard gate (blocks an irreversible action)
 or guidance. Prune guidance on a schedule, and never remove a release-timing
 gate as part of a cleanup. See principle #10 in
 `guidelines/ai-engineering-principles.md` for the reasoning and cadence.
+Before adding a rule line for a repeated mistake, prefer a check that catches
+it; see `.claude/rules/agent-environment.md`.
 
 ---
 
